@@ -4,7 +4,7 @@ public class RecipeConverter {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        // Get user input
+        // Get user inputs of recipe, original, and desired
         System.out.println("Enter original recipe text:");
         String recipeInput = scanner.nextLine();
 
@@ -15,9 +15,9 @@ public class RecipeConverter {
         double desiredServings = scanner.nextDouble();
 
         // Calculate scale factor
-            //Get ratio
+            //Get scale
         double scaleFactor = desiredServings / originalServings;
-            // Split recipe and store into array
+            // Split recipe into their measurements + unit + ingredient and store into an array
         String[] ingredients = recipeInput.split("//");
 
         //Outputting Rescaled Recipe
@@ -30,7 +30,7 @@ public class RecipeConverter {
             // Split into 2 pieces: [0] amount, [1] unit + ingredient name
             String[] parts = item.split(" ", 2);
 
-            //Check if user formatted correctly
+            //Check if user formatted input recipe correctly
             if (parts.length < 2) {
                 System.out.println("Please format as \"# unit\"");
                 continue;
@@ -57,13 +57,13 @@ public class RecipeConverter {
         return Double.parseDouble(amountStr);
     }
 
-    // Convert decimals to fractions if possible (nearest 1/8)
+    // Convert decimals to fractions (nearest 1/8)
     private static String fractionFormat(double amount) {
         int eighths = (int) Math.round(amount * 8);
         int whole = eighths / 8;
         int remainder = eighths % 8;
 
-        // If whole number --> return as whole number
+        // If remainder = 0 --> return the whole number
         if (remainder == 0) {
             return String.valueOf(whole);
         }
