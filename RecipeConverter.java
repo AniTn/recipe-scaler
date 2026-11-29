@@ -40,7 +40,7 @@ public class RecipeConverter {
                 double scaledAmount = amount * scaleFactor;
                 System.out.println("- " + fractionFormat(scaledAmount) + " " + parts[1]);
             } catch (NumberFormatException e) {
-                System.out.println("Please format as \"# unit//\"");
+                System.out.println("Please format as \"# unit\"");
             }
         }
         scanner.close();
