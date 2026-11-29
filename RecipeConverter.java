@@ -35,17 +35,14 @@ public class RecipeConverter {
                 System.out.println("Please format as \"# unit\"");
                 continue;
             }
-
-
             try {
                 double amount = parseAmount(parts[0]);
                 double scaledAmount = amount * scaleFactor;
-                System.out.println("- " + scaledAmount + " " + parts[1]);
+                System.out.println("- " + fractionFormat(scaledAmount) + " " + parts[1]);
             } catch (NumberFormatException e) {
                 System.out.println("Please format as \"# unit\"");
             }
         }
-
         scanner.close();
     }
 
@@ -60,5 +57,39 @@ public class RecipeConverter {
         return Double.parseDouble(amountStr);
     }
 
-    //convert decimals to fractions if possible
+    // Convert decimals to fractions if possible (nearest 1/8)
+    private static String fractionFormat(double amount) {
+        int eighths = (int) Math.round(amount * 8);
+        int whole = eighths / 8;
+        int remainder = eighths % 8;
+
+        // If whole number --> return as whole number
+        if (remainder == 0) {
+            return String.valueOf(whole);
+        }
+
+        // Match the remaining eighths to a simplified cooking fraction
+        String fraction = "";
+        if (remainder == 1) {
+            fraction = "1/8";
+        } else if (remainder == 2) {
+            fraction = "1/4";
+        } else if (remainder == 3) {
+            fraction = "3/8";
+        } else if (remainder == 4) {
+            fraction = "1/2";
+        } else if (remainder == 5) {
+            fraction = "5/8";
+        } else if (remainder == 6) {
+            fraction = "3/4";
+        } else if (remainder == 7) {
+            fraction = "7/8";
+        }
+
+        // Return just the fraction if whole is 0
+        if (whole == 0) {
+            return fraction;
+        }
+        return whole + " " + fraction;
+    }
 }
