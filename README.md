@@ -53,6 +53,9 @@ Enter Desired Serving Size (enter a number):
 
 - [ ] Graphical User Interface
 
+## Video Walkthrough
+https://www.youtube.com/watch?v=Rmfsn0wa5wQ
+
 
 ## Author
 
