@@ -9,7 +9,8 @@ There could also be times when a person wants to scale their recipe up or down, 
 recipes to failed dishes. 
 
 ## How It Works
-![ System Diagram.png](../../../Downloads/%20System%20Diagram.png)
+<img width="1960" height="871" alt=" System Diagram" src="https://github.com/user-attachments/assets/ac20ef8f-5254-4c72-9ce7-c8a0251b736c" />
+
 
 ## Tech Stack
 
@@ -27,19 +28,19 @@ javac RecipeConverter.java
 
 ## Usage
 ```bash
-java RecipeScaler
+java RecipeConverter
 ```
 Example:
 
-Enter original recipe text:
+Enter original recipe text split with //:
 
 2 cups flour//1 cup sugar//1/2 tsp salt
 
-Enter Original Serving Size:
+Enter Original Serving Size (enter a number):
 
 10
 
-Enter Desired Serving Size:
+Enter Desired Serving Size (enter a number):
 
 5
 
