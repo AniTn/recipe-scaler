@@ -5,7 +5,7 @@ public class RecipeConverter {
         Scanner scanner = new Scanner(System.in);
 
         // Get user inputs of recipe, original, and desired
-        System.out.println("Enter original recipe text:");
+        System.out.println("Enter original recipe text split with // :");
         String recipeInput = scanner.nextLine();
 
         System.out.println("Enter Original Serving Size:");
