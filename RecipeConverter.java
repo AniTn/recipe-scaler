@@ -8,10 +8,10 @@ public class RecipeConverter {
         System.out.println("Enter original recipe text split with // :");
         String recipeInput = scanner.nextLine();
 
-        System.out.println("Enter Original Serving Size:");
+        System.out.println("Enter Original Serving Size (enter a number):");
         double originalServings = scanner.nextDouble();
 
-        System.out.println("Enter Desired Serving Size:");
+        System.out.println("Enter Desired Serving Size (enter a number):");
         double desiredServings = scanner.nextDouble();
 
         // Calculate scale factor
@@ -40,7 +40,7 @@ public class RecipeConverter {
                 double scaledAmount = amount * scaleFactor;
                 System.out.println("- " + fractionFormat(scaledAmount) + " " + parts[1]);
             } catch (NumberFormatException e) {
-                System.out.println("Please format as \"# unit\"");
+                System.out.println("Please format as \"# unit//\"");
             }
         }
         scanner.close();
