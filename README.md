@@ -9,9 +9,7 @@ There could also be times when a person wants to scale their recipe up or down, 
 recipes to failed dishes. 
 
 ## How It Works
-
-<img width="1676" height="858" alt=" System Diagram" src="https://github.com/user-attachments/assets/f0fedeff-cb5d-41b4-8145-c65714b4e028" />
-
+![ System Diagram.png](../../../Downloads/%20System%20Diagram.png)
 
 ## Tech Stack
 
@@ -24,18 +22,13 @@ recipes to failed dishes.
 ```bash
 git clone https://github.com/AniTn/recipe-scaler
 cd recipe-scaler
-javac RecipeScaler.java
+javac RecipeConverter.java
 ```
 
 ## Usage
-
-How to actually run the thing, with examples.
-
 ```bash
 java RecipeScaler
 ```
-
-
 Example:
 
 Enter original recipe text:
